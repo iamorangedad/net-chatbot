@@ -1,0 +1,29 @@
+# .NET 8 SDK用于构建
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+# 复制项目文件
+COPY backend/ChatBotAPI.csproj .
+RUN dotnet restore
+
+# 复制源代码并构建
+COPY backend/. .
+RUN dotnet publish -c Release -o /app/publish
+
+# 运行时镜像
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+WORKDIR /app
+
+# 复制前端静态文件
+COPY frontend/ /app/wwwroot/
+
+# 复制构建输出
+COPY --from=build /app/publish .
+
+# 配置环境变量
+ENV ASPNETCORE_URLS=http://+:80
+ENV ASPNETCORE_ENVIRONMENT=Production
+
+EXPOSE 80
+
+ENTRYPOINT ["dotnet", "ChatBotAPI.dll"]

@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: chatbot-service
+  namespace: chatbot
+  labels:
+    app: chatbot
+spec:
+  type: ClusterIP
+  selector:
+    app: chatbot
+    component: api
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+    name: http
+---
+# LoadBalancer版本（云环境使用）
+apiVersion: v1
+kind: Service
+metadata:
+  name: chatbot-lb
+  namespace: chatbot
+  labels:
+    app: chatbot
+spec:
+  type: LoadBalancer
+  selector:
+    app: chatbot
+    component: api
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+    name: http

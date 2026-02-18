@@ -1,0 +1,6 @@
+{
+  "name": "net-chatbot",
+  "version": "1.0.0",
+  "description": "Simple .NET Chatbot with Azure OpenAI and K8s deployment",
+  "main": "index.html"
+}
